@@ -7,3 +7,7 @@ $ docker build -f Dockerfile-local -t local/ec-cube/ec-cube2-php:${TAG} --pull -
 $ docker-compose up -d --build
 $ docker-compose -f docker-compose.yml -f docker-compose.dev.yml -f docker-compose.owaspzap.yml up -d zap
 ```
+途中に挟む必要あるかも。
+```
+$ docker exec -it ec217-ec-cube-1 composer require ec-cube2/cli:* symfony/console:* symfony/yaml:* --ignore-platform-req=php
+```
