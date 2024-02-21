@@ -1,3 +1,16 @@
+Dockerfile-local
+```
+ARG TAG
+FROM ${REGISTRY:-ghcr.io}/${IMAGE_NAME:-ec-cube/ec-cube2-php}:${TAG:-8.1-apache}
+ARG XDEBUG
+RUN apt update
+RUN apt -y install inetutils-ping
+RUN apt -y install telnet
+RUN pecl install ${XDEBUG:-xdebug}
+RUN docker-php-ext-enable xdebug
+RUN composer require --ignore-platform-reqs phpstan/phpstan
+RUN apt -y install iproute2
+```
 ```
 $ export TAG=7.4-apache
 $ export REGISTRY=local
