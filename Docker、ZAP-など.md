@@ -26,5 +26,7 @@ $ docker ps
 - ZAP の WEB コンソールから、セッションを開始する。
   - プロテクトモードに設定する。(このケースで必要か知らんけど。)
 ```
+$ yarn install
+$ yarn playwright install
 $ HTTPS_PROXY=127.0.0.1:8090 HTTP_PROXY=127.0.0.1:8090 yarn test:e2e e2e-tests
 ```
