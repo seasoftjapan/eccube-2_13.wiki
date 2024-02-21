@@ -10,7 +10,8 @@ $ docker-compose exec ec-cube composer require ec-cube2/cli:* symfony/console:* 
 $ docker ps
 ```
 - コンテナ zap-1 が STATUS が `(healthy)` となるのを待つ。
-- Zap の WEB コンソールから、セッションを開始する。
+- ZAP の WEB コンソールから、セッションを開始する。
+  - プロテクトモードに設定する。(このケースで必要か知らんけど。)
 ```
 $ HTTPS_PROXY=127.0.0.1:8090 HTTP_PROXY=127.0.0.1:8090 yarn test:e2e e2e-tests
 ```
