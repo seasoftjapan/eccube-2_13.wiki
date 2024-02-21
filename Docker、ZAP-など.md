@@ -6,12 +6,11 @@ $ export COMPOSE_FILE=docker-compose.yml:docker-compose.pgsql.yml:docker-compose
 $ docker build -f Dockerfile-local -t local/ec-cube/ec-cube2-php:${TAG} --pull --build-arg TAG=${TAG} --build-arg XDEBUG=${XDEBUG} .
 $ docker-compose up -d --build
 $ docker-compose -f docker-compose.yml -f docker-compose.dev.yml -f docker-compose.owaspzap.yml up -d zap
+$ docker-compose exec ec-cube composer require ec-cube2/cli:* symfony/console:* symfony/yaml:* --ignore-platform-req=php
+$ docker ps
 ```
-Zap の WEB コンソールから、セッションを開始する。
+- コンテナ zap-1 が STATUS が `(healthy)` となるのを待つ。
+- Zap の WEB コンソールから、セッションを開始する。
 ```
 $ HTTPS_PROXY=127.0.0.1:8090 HTTP_PROXY=127.0.0.1:8090 yarn test:e2e e2e-tests
-```
-以下、途中に挟む必要あるかも。
-```
-$ docker exec -it ec217-ec-cube-1 composer require ec-cube2/cli:* symfony/console:* symfony/yaml:* --ignore-platform-req=php
 ```
