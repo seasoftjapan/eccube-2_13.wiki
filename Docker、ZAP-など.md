@@ -9,7 +9,7 @@ $ docker-compose -f docker-compose.yml -f docker-compose.dev.yml -f docker-compo
 $ docker-compose exec ec-cube composer require ec-cube2/cli:* symfony/console:* symfony/yaml:* --ignore-platform-req=php
 $ docker ps
 ```
-- コンテナ zap が STATUS が `(healthy)` となるのを待つ。
+- コンテナ zap の STATUS が `(healthy)` となるのを待つ。
 - ZAP の WEB コンソールから、セッションを開始する。
   - プロテクトモードに設定する。(このケースで必要か知らんけど。)
 ```
