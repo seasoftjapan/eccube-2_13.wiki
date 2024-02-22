@@ -1,5 +1,5 @@
 ## セットアップ
-Dockerfile-local
+Dockerfile-local を作成する。[公式リポジトリ](https://github.com/ec-cube/ec-cube2/pkgs/container/ec-cube2-php) をベースにデバッグに都合が良いよう手を加える。
 ```
 ARG TAG
 FROM ${REGISTRY:-ghcr.io}/${IMAGE_NAME:-ec-cube/ec-cube2-php}:${TAG:-8.1-apache}
@@ -26,6 +26,8 @@ $ docker-compose ps
   - セッションを開始する。
   - プロテクトモードに設定する。(このケースで必要か知らんけど。)
   - [API を開放する。](https://github.com/EC-CUBE/ec-cube/tree/4.1/zap/selenium/ci/TypeScript#owasp-zap-%E3%82%92-gui-%E3%83%A2%E3%83%BC%E3%83%89%E3%81%A7%E8%B5%B7%E5%8B%95%E3%81%99%E3%82%8B)
+
+Playwright をインストールする。(Docker ではなく) ローカルで実行する前提。
 ```
 $ yarn install
 $ yarn playwright install
