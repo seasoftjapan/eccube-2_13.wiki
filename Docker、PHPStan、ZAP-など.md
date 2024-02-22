@@ -8,7 +8,6 @@ RUN apt -y install inetutils-ping telnet
 ARG XDEBUG
 RUN pecl install ${XDEBUG:-xdebug}
 RUN docker-php-ext-enable xdebug
-RUN composer require --ignore-platform-req=php phpstan/phpstan:* ec-cube2/cli:* symfony/console:* symfony/yaml:*
 RUN apt -y install iproute2
 ```
 ```
@@ -18,6 +17,7 @@ $ export XDEBUG=xdebug-3.1.5
 $ export COMPOSE_FILE=docker-compose.yml:docker-compose.pgsql.yml:docker-compose.dev.yml:docker-compose.owaspzap.yml:docker-compose.owaspzap.daemon.yml
 $ docker build -f Dockerfile-local -t local/ec-cube/ec-cube2-php:${TAG} --pull --build-arg TAG=${TAG} --build-arg XDEBUG=${XDEBUG} .
 $ docker-compose up -d --build zap
+$ docker-compose exec ec-cube composer require --ignore-platform-req=php phpstan/phpstan:* ec-cube2/cli:* symfony/console:* symfony/yaml:*
 $ docker-compose ps
 ```
 - コンテナ zap の STATUS が `(healthy)` となるのを待つ。
