@@ -30,3 +30,11 @@ $ yarn install
 $ yarn playwright install
 $ HTTPS_PROXY=127.0.0.1:8090 HTTP_PROXY=127.0.0.1:8090 yarn test:e2e e2e-tests
 ```
+### PHPStan 実行
+```
+$ docker-compose exec ec-cube data/vendor/bin/phpstan --memory-limit=512M analyse data/
+```
+### PHPUnit 実行
+```
+$ docker-compose exec ec-cube data/vendor/bin/phpunit
+```
