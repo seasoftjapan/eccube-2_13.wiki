@@ -1,3 +1,4 @@
+## セットアップ
 Dockerfile-local
 ```
 ARG TAG
@@ -28,13 +29,23 @@ $ docker-compose ps
 ```
 $ yarn install
 $ yarn playwright install
-$ HTTPS_PROXY=127.0.0.1:8090 HTTP_PROXY=127.0.0.1:8090 yarn test:e2e e2e-tests
 ```
-### PHPStan 実行
+
+## テスト実行
+
+### PHPStan
 ```
 $ docker-compose exec ec-cube data/vendor/bin/phpstan --memory-limit=512M analyse data/
 ```
-### PHPUnit 実行
+
+### PHPUnit
 ```
 $ docker-compose exec ec-cube data/vendor/bin/phpunit
 ```
+
+### E2E テスト (Playwright)
+```
+$ HTTPS_PROXY=127.0.0.1:8090 HTTP_PROXY=127.0.0.1:8090 yarn test:e2e e2e-tests
+```
+- `test:e2e` は、[package.json](https://github.com/EC-CUBE/ec-cube2/blob/master/package.json) に定義されている。
+- `e2e-tests` は、[ディレクトリ](https://github.com/EC-CUBE/ec-cube2/tree/master/e2e-tests)を指す。特定のファイルを指定することも可能。
