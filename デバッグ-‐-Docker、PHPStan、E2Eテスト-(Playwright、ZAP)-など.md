@@ -22,7 +22,7 @@ $ docker-compose exec ec-cube composer require --ignore-platform-req=php phpstan
 $ docker-compose ps
 ```
 - コンテナ zap の STATUS が `(healthy)` となるのを待つ。
-- ZAP の WEB コンソールを操作する。
+- [ZAP の WEB コンソール](http://localhost:8081/zap/)を操作する。
   - セッションを開始する。
   - プロテクトモードに設定する。(このケースで必要か知らんけど。)
   - [API を開放する。](https://github.com/EC-CUBE/ec-cube/tree/4.1/zap/selenium/ci/TypeScript#owasp-zap-%E3%82%92-gui-%E3%83%A2%E3%83%BC%E3%83%89%E3%81%A7%E8%B5%B7%E5%8B%95%E3%81%99%E3%82%8B)
