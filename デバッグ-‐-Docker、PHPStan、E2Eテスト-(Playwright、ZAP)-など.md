@@ -47,7 +47,7 @@ $ docker-compose exec ec-cube data/vendor/bin/phpunit
 
 ### E2E テスト (Playwright)
 ```
-$ HTTPS_PROXY=127.0.0.1:8090 HTTP_PROXY=127.0.0.1:8090 yarn test:e2e e2e-tests
+$ HTTPS_PROXY=127.0.0.1:8090 HTTP_PROXY=127.0.0.1:8090 yarn test:e2e --workers=1 e2e-tests
 ```
 - `test:e2e` は、[package.json](https://github.com/EC-CUBE/ec-cube2/blob/master/package.json) に定義されている。
 - `e2e-tests` は、[ディレクトリ](https://github.com/EC-CUBE/ec-cube2/tree/master/e2e-tests)を指す。特定のファイルを指定することも可能。
