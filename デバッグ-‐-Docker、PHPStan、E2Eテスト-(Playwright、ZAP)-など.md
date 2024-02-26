@@ -12,6 +12,15 @@ RUN docker-php-ext-enable xdebug
 RUN apt -y install iproute2
 ```
 
+php.ini を作成する。
+```
+; Xdebug 3 向けの設定
+;xdebug.mode = debug
+xdebug.mode = coverage
+;xdebug.start_with_request = yes
+xdebug.client_host = host.docker.internal
+```
+
 docker-compose.debug.yml を作成する。
 ```
 version: '3'
