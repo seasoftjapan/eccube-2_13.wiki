@@ -47,14 +47,10 @@ $ docker-compose ps
 
 ## PHP 8.1
 ```
-$ export TAG=7.4-apache
+$ export TAG=8.1-apache
 $ export REGISTRY=local
-$ export XDEBUG=xdebug-3.1.5
-$ export COMPOSE_FILE=docker-compose.yml:docker-compose.pgsql.yml:docker-compose.dev.yml:docker-compose.owaspzap.yml:docker-compose.debug.yml
-$ docker build -f Dockerfile-local -t local/ec-cube/ec-cube2-php:${TAG} --pull --build-arg TAG=${TAG} --build-arg XDEBUG=${XDEBUG} .
-$ docker-compose up -d --build
-$ docker-compose exec ec-cube composer require --ignore-platform-req=php phpstan/phpstan:* ec-cube2/cli symfony/console:* symfony/yaml:*
-$ docker-compose ps
+$ export -n XDEBUG
+以下は PHP 7.4 と同じ。
 ```
 - コンテナ zap の STATUS が `(healthy)` となるのを待つ。
 - [ZAP の WEB コンソール](http://localhost:8081/zap/)を操作する。
