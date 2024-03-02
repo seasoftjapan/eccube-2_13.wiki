@@ -1,4 +1,4 @@
-## セットアップ
+# セットアップ
 Dockerfile-local を作成する。[公式リポジトリ](https://github.com/ec-cube/ec-cube2/pkgs/container/ec-cube2-php) をベースにデバッグに都合が良いよう手を加える。
 ```
 ARG TAG
@@ -33,6 +33,19 @@ services:
         target: "/usr/local/etc/php/conf.d/zz-composer.php.ini"
 ```
 
+## PHP 7.4
+```
+$ export TAG=7.4-apache
+$ export REGISTRY=local
+$ export XDEBUG=xdebug-3.1.5
+$ export COMPOSE_FILE=docker-compose.yml:docker-compose.pgsql.yml:docker-compose.dev.yml:docker-compose.owaspzap.yml:docker-compose.debug.yml
+$ docker build -f Dockerfile-local -t local/ec-cube/ec-cube2-php:${TAG} --pull --build-arg TAG=${TAG} --build-arg XDEBUG=${XDEBUG} .
+$ docker-compose up -d --build
+$ docker-compose exec ec-cube composer require --ignore-platform-req=php phpstan/phpstan:* ec-cube2/cli symfony/console:* symfony/yaml:*
+$ docker-compose ps
+```
+
+## PHP 8.1
 ```
 $ export TAG=7.4-apache
 $ export REGISTRY=local
@@ -55,19 +68,19 @@ $ yarn install
 $ yarn playwright install
 ```
 
-## テスト実行
+# テスト実行
 
-### PHPStan
+## PHPStan
 ```
 $ docker-compose exec ec-cube data/vendor/bin/phpstan --memory-limit=512M analyse data/
 ```
 
-### PHPUnit
+## PHPUnit
 ```
 $ docker-compose exec ec-cube data/vendor/bin/phpunit
 ```
 
-### E2E テスト (Playwright)
+## E2E テスト (Playwright)
 ```
 $ HTTPS_PROXY=127.0.0.1:8090 HTTP_PROXY=127.0.0.1:8090 yarn test:e2e --workers=1 e2e-tests
 ```
