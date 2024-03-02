@@ -64,6 +64,8 @@ $ yarn install
 $ yarn playwright install
 ```
 
+ダミーデータを生成する。[不具合でできない。](https://xoops.ec-cube.net/modules/newbb/viewtopic.php?viewmode=thread&topic_id=28070&forum=4&post_id=111890#forumpost111890)
+
 # テスト実行
 
 ## PHPStan
