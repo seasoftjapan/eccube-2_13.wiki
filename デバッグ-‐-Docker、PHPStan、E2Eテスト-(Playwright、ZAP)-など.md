@@ -42,10 +42,18 @@ services:
 $ export TAG=7.4-apache
 $ export REGISTRY=local
 $ export XDEBUG=xdebug-3.1.5
+## PostgreSQL の場合
 $ export COMPOSE_FILE=docker-compose.yml:docker-compose.pgsql.yml:docker-compose.dev.yml:docker-compose.owaspzap.yml:docker-compose.debug.yml
+## MySQL の場合 (未検証)
+$ export COMPOSE_FILE=docker-compose.yml:docker-compose.mysql.yml:docker-compose.dev.yml:docker-compose.owaspzap.yml:docker-compose.debug.yml
 $ docker build -f Dockerfile-local -t local/ec-cube/ec-cube2-php:${TAG} --pull --build-arg TAG=${TAG} --build-arg XDEBUG=${XDEBUG} .
 $ docker-compose up -d --build
 $ docker-compose exec ec-cube composer require --ignore-platform-req=php phpstan/phpstan:* ec-cube2/cli symfony/console:* symfony/yaml:*
+$ docker-compose exec -T ec-cube php data/vendor/bin/eccube eccube:fixtures:generate --products=5 --customers=1 --orders=5
+## PostgreSQL の場合
+$ docker-compose exec postgres psql --user=eccube_db_user eccube_db -c "UPDATE dtb_customer SET email = 'zap_user@example.com' WHERE customer_id = (SELECT MAX(customer_id) FROM dtb_customer WHERE status = 2 AND del_flg = 0);"
+## MySQL の場合 (未検証)
+$ docker-compose exec mysql mysql --user=eccube_db_user --password=password eccube_db -e "UPDATE dtb_customer SET email = 'zap_user@example.com' WHERE customer_id = (SELECT customer_id FROM (SELECT MAX(customer_id) FROM dtb_customer WHERE status = 2 AND del_flg = 0) AS A);"
 $ docker-compose ps
 ```
 
