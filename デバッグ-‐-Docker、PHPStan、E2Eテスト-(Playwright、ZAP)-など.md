@@ -58,13 +58,6 @@ $ docker-compose exec mysql mysql --user=eccube_db_user --password=password eccu
 $ docker-compose ps
 ```
 
-## PHP 8.1
-```
-$ export TAG=8.1-apache
-$ export REGISTRY=local
-$ export -n XDEBUG
-以下は PHP 7.4 と同じ。
-```
 - コンテナ zap の STATUS が `(healthy)` となるのを待つ。
 - [ZAP の WEB コンソール](http://localhost:8081/zap/)を操作する。
   - セッションを開始する。
@@ -78,6 +71,14 @@ $ yarn playwright install
 ```
 
 ダミーデータを生成する。[不具合でできない。](https://xoops.ec-cube.net/modules/newbb/viewtopic.php?viewmode=thread&topic_id=28070&forum=4&post_id=111890#forumpost111890)
+
+## PHP 8.1
+```
+$ export TAG=8.1-apache
+$ export REGISTRY=local
+$ export -n XDEBUG
+以下は PHP 7.4 と同じ。
+```
 
 # テスト実行
 
