@@ -55,6 +55,7 @@ $ docker-compose exec -T ec-cube php -ddisplay_errors=1 data/vendor/bin/eccube e
 $ docker-compose exec postgres psql --user=eccube_db_user eccube_db -c "UPDATE dtb_customer SET email = 'zap_user@example.com' WHERE customer_id = (SELECT MAX(customer_id) FROM dtb_customer WHERE status = 2 AND del_flg = 0);"
 ## MySQL の場合 (未検証)
 $ docker-compose exec mysql mysql --user=eccube_db_user --password=password eccube_db -e "UPDATE dtb_customer SET email = 'zap_user@example.com' WHERE customer_id = (SELECT customer_id FROM (SELECT MAX(customer_id) FROM dtb_customer WHERE status = 2 AND del_flg = 0) AS A);"
+$ yarn install
 $ docker-compose ps
 ```
 
