@@ -59,6 +59,39 @@ $ yarn install
 $ docker-compose ps
 ```
 
+https://github.com/EC-CUBE/ec-cube2/pull/886 をベースに整理中
+```
+export TAG=8.1-apache
+export REGISTRY=local
+export -n XDEBUG
+export COMPOSE_FILE=docker-compose.yml:docker-compose.pgsql.yml:docker-compose.dev.yml:docker-compose.debug.yml
+
+docker build -f Dockerfile-local -t local/ec-cube/ec-cube2-php:${TAG} --pull --build-arg TAG=${TAG} --build-arg XDEBUG=${XDEBUG} .
+docker compose down
+docker compose up -d --wait --build  --remove-orphans
+
+docker compose exec -T -e DBSERVER=postgres ec-cube ./eccube_install.sh pgsql
+
+## ダミーデータ生成
+docker compose exec -T ec-cube composer install
+docker compose exec -T ec-cube composer require ec-cube2/cli "dev-master@dev" -W
+docker compose exec -T ec-cube composer update 'symfony/*' -W
+docker compose exec -T ec-cube php -ddisplay_errors=1 data/vendor/bin/eccube eccube:fixtures:generate --products=5 --customers=1 --orders=5
+docker compose exec -T postgres psql --user=eccube_db_user eccube_db -c "UPDATE dtb_customer SET email = 'zap_user@example.com' WHERE customer_id = (SELECT MAX(customer_id) FROM dtb_customer WHERE status = 2 AND del_flg = 0);"
+
+## playwright をインストール
+yarn install
+yarn run playwright install --with-deps chromium
+yarn playwright install-deps chromium
+
+## 管理画面の E2E テストを実行
+yarn test:e2e e2e-tests/test/admin
+## フロント(ゲスト)のE2Eテストを実行
+yarn test:e2e e2e-tests/test/front_guest
+## フロント(ログイン)のE2Eテストを実行
+yarn test:e2e e2e-tests/test/front_login
+```
+
 - コンテナ zap の STATUS が `(healthy)` となるのを待つ。
 - [ZAP の WEB コンソール](http://localhost:8081/zap/)を操作する。
   - セッションを開始する。
