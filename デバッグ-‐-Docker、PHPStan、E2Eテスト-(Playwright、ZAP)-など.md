@@ -83,13 +83,6 @@ docker compose exec -T postgres psql --user=eccube_db_user eccube_db -c "UPDATE 
 yarn install
 yarn run playwright install --with-deps chromium
 yarn playwright install-deps chromium
-
-## 管理画面の E2E テストを実行
-yarn test:e2e e2e-tests/test/admin
-## フロント(ゲスト)のE2Eテストを実行
-yarn test:e2e e2e-tests/test/front_guest
-## フロント(ログイン)のE2Eテストを実行
-yarn test:e2e e2e-tests/test/front_login
 ```
 
 - コンテナ zap の STATUS が `(healthy)` となるのを待つ。
@@ -132,3 +125,13 @@ $ HTTPS_PROXY=127.0.0.1:8090 HTTP_PROXY=127.0.0.1:8090 yarn test:e2e --workers=1
 ```
 - `test:e2e` は、[package.json](https://github.com/EC-CUBE/ec-cube2/blob/master/package.json) に定義されている。
 - `e2e-tests` は、[ディレクトリ](https://github.com/EC-CUBE/ec-cube2/tree/master/e2e-tests)を指す。特定のファイルを指定することも可能。
+
+### ZAPを使わない。インストーラーは対象外
+```
+管理画面
+$ yarn test:e2e --workers=1 e2e-tests/test/admin
+フロント(ゲスト)
+$ yarn test:e2e --workers=1 e2e-tests/test/front_guest
+フロント(ログイン)
+$ yarn test:e2e --workers=1 e2e-tests/test/front_login
+```
