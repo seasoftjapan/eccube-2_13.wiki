@@ -135,5 +135,5 @@ $ HTTPS_PROXY=127.0.0.1:8090 HTTP_PROXY=127.0.0.1:8090 yarn test:e2e --workers=1
 
 ### ZAPを使わない。インストーラーは対象外
 ```
-$ yarn test:e2e --workers=1 e2e-tests/test/admin e2e-tests/test/front_guest e2e-tests/test/front_login
+$ yarn test:e2e --workers=1 --timeout=45000 e2e-tests/test/admin e2e-tests/test/front_guest e2e-tests/test/front_login
 ```
