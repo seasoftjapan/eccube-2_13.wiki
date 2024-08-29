@@ -29,7 +29,7 @@ services:
       - type: bind
         source: "./php.ini"
         target: "/usr/local/etc/php/conf.d/zz-composer.php.ini"
-      # /home/nob/htdocs/ec217/docker-compose.yml の定義を無効化する。
+      # docker-compose.yml の定義を無効化する。
       - type: bind
         source: "./data/vendor"
         target: "/var/www/app/data/vendor"
