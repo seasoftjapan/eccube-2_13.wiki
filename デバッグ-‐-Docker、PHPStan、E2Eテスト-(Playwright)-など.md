@@ -38,7 +38,7 @@ services:
 ## 様々なインストール
 https://github.com/EC-CUBE/ec-cube2/pull/886 をベースに考えた手順。
 ```
-$ export TAG=8.1-apache
+$ export TAG=8.2-apache
 $ export REGISTRY=local
 $ export -n XDEBUG
 $ export COMPOSE_FILE=docker-compose.yml:docker-compose.pgsql.yml:docker-compose.dev.yml:docker-compose.debug.yml
