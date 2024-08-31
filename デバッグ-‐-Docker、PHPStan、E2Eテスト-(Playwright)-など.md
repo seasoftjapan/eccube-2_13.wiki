@@ -95,4 +95,4 @@ $ docker-compose exec ec-cube data/vendor/bin/phpunit
 ```
 $ yarn test:e2e --workers=1 --timeout=45000 e2e-tests/test/admin e2e-tests/test/front_guest e2e-tests/test/front_login
 ```
-* PHPUnit 実行後は、ダミーデータ生成をやり直したほうが良いかも。(dtb_customer が書き換わっている予感。)
+* PHPUnit 実行後は、ダミーデータ生成をやり直す。(dtb_customer が書き換わって、ログインできない。)
