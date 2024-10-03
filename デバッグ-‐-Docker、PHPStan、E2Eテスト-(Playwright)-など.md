@@ -59,8 +59,9 @@ $ docker compose exec -T ec-cube composer update 'symfony/*' -W
 ```
 $ export TAG=7.4-apache
 $ export REGISTRY=local
-$ export XDEBUG=xdebug-3.1.5
+$ export XDEBUG=xdebug-3.1.6
 ```
+- PHP 7.4 は、Xdebug 2.8 - 3.1 が対応する。[公式資料](https://xdebug.org/docs/compat)
 
 ## playwright をインストール
 ```
