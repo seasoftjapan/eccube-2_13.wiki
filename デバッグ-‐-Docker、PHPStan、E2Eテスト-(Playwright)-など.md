@@ -11,6 +11,7 @@ RUN pecl install ${XDEBUG:-xdebug}
 RUN docker-php-ext-enable xdebug
 RUN apt -y install iproute2
 ```
+ただし、最新の構成を使う必要がある場合などは、Dockerfile をコピーして、末尾に `RUN apt update` 以下を追記する。
 
 php.ini を作成する。
 ```
