@@ -105,6 +105,8 @@ $ docker-compose exec ec-cube data/vendor/bin/phpunit
 
 ## E2E テスト (Playwright)
 ```
-$ yarn test:e2e --workers=1 --timeout=45000 e2e-tests/test/admin e2e-tests/test/front_guest e2e-tests/test/front_login
+$ yarn test:e2e --workers=1 --timeout=240000 e2e-tests/test/admin e2e-tests/test/front_guest e2e-tests/test/front_login
 ```
 * PHPUnit 実行後は、ダミーデータ生成をやり直す。(dtb_customer が書き換わって、ログインできない。)
+* `--timeout` は、以前は 45000 程度で通っていたと思うが、MySQL で test/admin/all_page_crawler.test.ts を通すのに必要だった。
+    * xdebug を無効にすると変わるかも。未検証。
