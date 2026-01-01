@@ -50,7 +50,7 @@ export COMPOSE_FILE=docker-compose.yml:docker-compose.pgsql.yml:docker-compose.d
 
 (
 set -e -u -o pipefail -x
-docker build -f Dockerfile-local -t local/ec-cube/ec-cube2-php:${TAG} --pull --build-arg TAG=${TAG} --build-arg XDEBUG=${XDEBUG} .
+docker build -f Dockerfile-local -t local/ec-cube/ec-cube2-php:${TAG} --pull --build-arg TAG=${TAG} --build-arg XDEBUG="${XDEBUG:-}" .
 docker compose down --remove-orphans --volumes
 docker compose up -d --wait --build --remove-orphans
 sudo rm -rf data/vendor/
