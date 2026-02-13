@@ -72,11 +72,22 @@ export XDEBUG=xdebug-3.1.6
 
 ## playwright をインストール
 
+### NPM を使う
+
+```bash
+npm install
+npx playwright install --with-deps chromium
+```
+
+### yarn を使う (新バージョンでは無効かも。)
+
 ```bash
 yarn install
 yarn run playwright install --with-deps chromium
 yarn playwright install-deps chromium
 ```
+
+- 最後の `yarn playwright install-deps chromium` は不要かも。(前行で同時対応済み。)
 
 ## ダミーデータ生成
 PostgreSQL
