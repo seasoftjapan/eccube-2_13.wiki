@@ -54,7 +54,7 @@ docker build -f Dockerfile-local -t local/ec-cube/ec-cube2-php:${TAG} --pull --b
 docker compose down --remove-orphans --volumes
 docker compose up -d --wait --build --remove-orphans
 sudo rm -rf data/vendor/
-git restore composer.json composer.lock yarn.lock
+git ls-files composer.json composer.lock yarn.lock | xargs git restore
 docker compose exec -T ec-cube composer install
 docker compose exec -T ec-cube composer require ec-cube2/cli "dev-master@dev" -W
 docker compose exec -T ec-cube composer update 'symfony/*' -W
