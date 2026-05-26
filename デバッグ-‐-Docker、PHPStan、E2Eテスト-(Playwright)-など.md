@@ -3,7 +3,7 @@ Dockerfile-local を作成する。[公式リポジトリ](https://github.com/ec
 
 ```Dockerfile
 ARG TAG
-FROM ${REGISTRY:-ghcr.io}/${IMAGE_NAME:-ec-cube/ec-cube2-php}:${TAG:-8.1-apache}
+FROM ${REGISTRY:-ghcr.io}/${IMAGE_NAME:-ec-cube/ec-cube2-php}:${TAG:-8.4-apache}
 
 RUN apt update
 RUN apt -y install inetutils-ping telnet
