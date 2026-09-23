@@ -139,6 +139,8 @@ yarn test:e2e --workers=1 --timeout=45000 e2e-tests/test/admin e2e-tests/test/fr
 * PHPUnit 実行後は、ダミーデータ生成をやり直す。(dtb_customer が書き換わって、ログインできない。)
 * xdebug の debug を有効にして IDE でデバッグを開始していないと非常に遅くなる。
 
+# テスト以外
+
 ## PHP CS Fixer
 
 ```bash
