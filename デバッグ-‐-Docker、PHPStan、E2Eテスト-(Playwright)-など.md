@@ -6,11 +6,10 @@ ARG TAG
 FROM ${REGISTRY:-ghcr.io}/${IMAGE_NAME:-ec-cube/ec-cube2-php}:${TAG:-8.4-apache}
 
 RUN apt update
-RUN apt -y install inetutils-ping telnet
+RUN apt -y install inetutils-ping telnet iproute2 sendmail-bin
 ARG XDEBUG
 RUN pecl install ${XDEBUG:-xdebug}
 RUN docker-php-ext-enable xdebug
-RUN apt -y install iproute2
 RUN docker-php-ext-install zip
 ```
 ただし、最新の構成を使う必要がある場合などは、Dockerfile をコピーして、末尾に `RUN apt update` 以下を追記する。
